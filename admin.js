@@ -13,6 +13,8 @@ function fill(r) {
   $('ingredients').value = r?.ingredients.join('\n') ?? ''
   $('steps').value = r?.steps.join('\n') ?? ''
   $('tested').checked = r?.tested ?? false
+  $('en_name').value = r?.en_name ?? ''
+  for (const k of ['en_ingredients', 'en_steps']) $(k).value = r?.[k]?.join('\n') ?? ''
   boxes.forEach(b => { b.checked = r?.allergens.includes(b.value) ?? false })
 }
 
@@ -45,7 +47,7 @@ $('go').onclick = async () => {
   if (!name || !minutes || !ingredients.length || !steps.length) return say('料理名、時間、材料、作り方を入力してください')
   const text = ingredients.join(' ')
   const allergens = boxes.filter(b => b.checked || words[b.value].test(text)).map(b => b.value)
-  const row = { id: editing ?? 'U' + Date.now(), name, minutes, ingredients, steps, allergens, g: $('g').value, role: $('role').value, tips: $('tips').value, tested: $('tested').checked }
+  const row = { id: editing ?? 'U' + Date.now(), name, minutes, ingredients, steps, allergens, g: $('g').value, role: $('role').value, tips: $('tips').value, tested: $('tested').checked, en_name: $('en_name').value.trim(), en_ingredients: lines('en_ingredients'), en_steps: lines('en_steps') }
   try { await save([row]) } catch (e) { return say('保存に失敗しました:' + e.message) }
   fill(); say('保存しました'); list()
 }
@@ -65,3 +67,4 @@ $('imp').onchange = async () => {
   $('imp').value = ''
 }
 list()
+if (location.hash === '#dashi') $('role').value = 'だし・たれ'

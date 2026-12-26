@@ -4,11 +4,12 @@
 <div id="edit"><div class="f">
 <div class="w"><label for="name">料理名</label><input type="text" id="name"></div>
 <div><label for="g">ジャンル</label><select id="g"><option>和</option><option>洋</option><option>中</option><option>韓</option><option>エスニック</option><option>郷土</option></select></div>
-<div><label for="role">役割</label><select id="role"><option>主菜</option><option>副菜</option><option>汁</option><option>一品</option></select></div>
+<div><label for="role">役割</label><select id="role"><option>主菜</option><option>副菜</option><option>汁</option><option>一品</option><option>だし・たれ</option></select></div>
 <div class="w"><label for="minutes">調理時間(分)</label><input type="number" id="minutes" min="1"></div>
 <div class="w"><label for="ingredients">材料(2人分・1行に1つ。例:鶏もも肉300g、醤油大さじ1)</label><textarea id="ingredients" rows="6"></textarea></div>
 <div class="w"><label for="steps">作り方(1行に1手順)</label><textarea id="steps" rows="6"></textarea></div>
 <div class="w"><label for="tips">コツ</label><input type="text" id="tips"></div>
+<details class="w"><summary>英語の表記(任意・だし・たれ用)</summary><label for="en_name">Name</label><input type="text" id="en_name"><label for="en_ingredients">Ingredients(1行に1つ)</label><textarea id="en_ingredients" rows="4"></textarea><label for="en_steps">Steps(1行に1手順)</label><textarea id="en_steps" rows="4"></textarea></details>
 <div class="w">アレルゲン <label><input type="checkbox" class="al" value="卵">卵</label><label><input type="checkbox" class="al" value="乳">乳</label><label><input type="checkbox" class="al" value="小麦">小麦</label></div>
 <div class="w"><label><input type="checkbox" id="tested">試作済み</label></div>
 </div><button id="go">保存する</button> <button id="new">新規入力</button><h2>バックアップ</h2><button id="exp">ファイルに書き出す</button><p><label for="imp">ファイルから読み込む</label><input type="file" id="imp" accept=".json"></p><h2>レシピ一覧</h2><div id="list"></div></div>
