@@ -1,0 +1,15 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>レシピ登録</title><link rel="stylesheet" href="style.css"></head><body><main>
+<h1>レシピ登録</h1><p><a href="index.html">献立ノートへ戻る</a></p><p class="warn" id="msg"></p>
+<p class="note">レシピはこの端末の中だけに保存されます。機種変更やブラウザのデータ削除に備えて、ときどきバックアップしてください。</p>
+<div id="edit"><div class="f">
+<div class="w"><label for="name">料理名</label><input type="text" id="name"></div>
+<div><label for="g">ジャンル</label><select id="g"><option>和</option><option>洋</option><option>中</option><option>韓</option><option>エスニック</option><option>郷土</option></select></div>
+<div><label for="role">役割</label><select id="role"><option>主菜</option><option>副菜</option><option>汁</option><option>一品</option></select></div>
+<div class="w"><label for="minutes">調理時間(分)</label><input type="number" id="minutes" min="1"></div>
+<div class="w"><label for="ingredients">材料(2人分・1行に1つ。例:鶏もも肉300g、醤油大さじ1)</label><textarea id="ingredients" rows="6"></textarea></div>
+<div class="w"><label for="steps">作り方(1行に1手順)</label><textarea id="steps" rows="6"></textarea></div>
+<div class="w"><label for="tips">コツ</label><input type="text" id="tips"></div>
+<div class="w">アレルゲン <label><input type="checkbox" class="al" value="卵">卵</label><label><input type="checkbox" class="al" value="乳">乳</label><label><input type="checkbox" class="al" value="小麦">小麦</label></div>
+<div class="w"><label><input type="checkbox" id="tested">試作済み</label></div>
+</div><button id="go">保存する</button> <button id="new">新規入力</button><h2>バックアップ</h2><button id="exp">ファイルに書き出す</button><p><label for="imp">ファイルから読み込む</label><input type="file" id="imp" accept=".json"></p><h2>レシピ一覧</h2><div id="list"></div></div>
+</main><script type="module" src="admin.js"></script></body></html>

@@ -1,0 +1,15 @@
+:root{--bg:#f3f5f6;--card:#fff;--ink:#1c2a39;--sub:#5b6b7a;--ai:#234a73;--shu:#b63d2b;--line:#d5dde4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a23;--card:#1b2633;--ink:#e8eef3;--sub:#a3b1be;--ai:#8db7e3;--shu:#ee8a78;--line:#32414f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a23;--card:#1b2633;--ink:#e8eef3;--sub:#a3b1be;--ai:#8db7e3;--shu:#ee8a78;--line:#32414f;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:16px}
+h1,h2,.d b{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}h1{margin:0;color:var(--ai)}h2{font-size:1.15rem;margin:28px 0 8px}
+label{display:block;font-size:.85rem;color:var(--sub)}select,input[type=text]{width:100%;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.w{grid-column:1/-1}.w label{display:inline;margin-right:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:4px 10px}
+#go{width:100%;padding:12px;background:var(--ai);color:var(--bg);border:0;font-weight:bold}
+.zen{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:3px double var(--ai);border-radius:10px;padding:10px}
+.d{background:var(--card);border:1px solid var(--line);border-radius:50px 50px 12px 12px;padding:14px 8px;text-align:center}.d b{display:block;font-size:1.1rem;line-height:1.4}.d small{display:block;color:var(--sub)}.d button{font-size:.85rem;margin:4px 2px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:bold}
+li label{display:inline;font-size:1rem;color:var(--ink)}.note{font-size:.85rem;color:var(--sub)}.warn{color:var(--shu)}
+.day{margin-top:24px}
+textarea,input[type=email],input[type=password],input[type=number]{width:100%;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px}a{color:var(--ai)}
