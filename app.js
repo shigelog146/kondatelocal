@@ -7,7 +7,7 @@ const allergens=()=>[...document.querySelectorAll('input[type=checkbox][value]:c
 function pool(role){const a=allergens(),ng=words('ng');return R.filter(r=>r.role===role&&r.minutes<=+$('t').value&&!r.allergens.some(x=>a.includes(x))&&!ng.some(w=>text(r).includes(w)))}
 function pick(role){const use=words('use'),g=$('g').value||(menu[0]&&menu[0].g);
  let c=pool(role).filter(r=>!menu.includes(r)&&!days.flat().includes(r));if(!c.length)c=pool(role).filter(r=>!menu.includes(r));
- const score=r=>use.filter(w=>text(r).includes(w)).length*10+(r.g===g?5:0)-(hist.includes(r.id)?3:0)-(menu.some(m=>main(m)&&main(m)===main(r))?4:0)+Math.random()*2;
+ const score=r=>use.filter(w=>text(r).includes(w)).length*10+(r.g===g?5:0)-(hist.includes(r.id)?3:0)-(menu.some(m=>main(m)&&main(m)===main(r))?4:0)+sceneScore(r)+Math.random()*2;
  return c.map(r=>[score(r),r]).sort((x,y)=>y[0]-x[0]).map(x=>x[1])[0]}
 const main=r=>['鶏','豚','牛','鯖','鮭','ぶり','豆腐','卵','じゃがいも','にんじん'].find(w=>r.ingredients[0].includes(w));
 const plan={1:['一品','副菜'],2:['主菜','副菜','汁'],3:['主菜','副菜','副菜','汁'],4:['主菜','主菜','副菜','副菜','汁']};
@@ -16,10 +16,19 @@ function fmt(v){const w=Math.floor(v+1e-6),f=v-w;const t=[[0,''],[.25,'1/4'],[1/
 const scale=s=>s.replace(/\d+と\d+\/\d+|\d+\/\d+|\d+(\.\d+)?/g,x=>fmt(num(x)*$('n').value/2));
 const split=s=>{const i=s.search(/大さじ|小さじ|\d|少々|ひとつまみ|適宜/);return i<0?[s,'']:[s.slice(0,i),s.slice(i)]};
 const amount=s=>{const[a,b]=split(s);return a+' '+scale(b)};
+const SCENES={
+ kids:/カレー|ハンバーグ|唐揚げ|オムライス|ナポリタン|ミートソース|グラタン|シチュー|コロッケ|ハヤシ|ミートボール|フレンチトースト|そぼろ|照り焼き|コーン|ポテトサラダ|マカロニサラダ|大学いも|おにぎり|焼きそば|餃子|肉じゃが|ハムエッグ/,
+ feast:/ステーキ|ちらし|手巻き|すき焼き|刺身|天ぷら|アクアパッツァ|ビーフシチュー|角煮|西京|金目鯛|茶碗蒸し|うずめ飯|お雑煮|栗ご飯|カルパッチョ|生ハム|いなり/,
+ home:/煮物|煮しめ|きんぴら|ひじき|おから|切り干し|高野豆腐|筑前煮|里芋|けんちん|粕汁|のっぺい|豚汁|うずめ|ぜんざい|お雑煮|白和え|五目豆|ふろふき|治部煮|炊き込み|肉じゃが|味噌煮|かぼちゃ/,
+ drink:/枝豆|板わさ|冷奴|焼き鳥|なめろう|酒蒸し|唐揚げ|手羽|しぐれ煮|ぽん酢|たたき|酢味噌|刺身|塩焼き|だし巻き|餃子|アヒージョ|キムチ|ナムル|無限ピーマン|土佐煮/,
+ wine:/ステーキ|ハーブソテー|カルパッチョ|アヒージョ|ブルスケッタ|サーモン|生ハム|アクアパッツァ|カチャトーラ|カプレーゼ|ラタトゥイユ|マリネ|ビーフシチュー|ボンゴレ|リゾット|ペペロン|ムニエル|トマト煮|ラペ|ジャーマン|ピカタ|サルティン/,
+ sake:/刺身|なめろう|酒蒸し|酢味噌|板わさ|塩焼き|西京|煮付け|ぶり大根|酢の物|おひたし|白和え|冷奴|茶碗蒸し|焼き鳥|しぐれ煮|たたき|若竹|潮汁|治部煮|枝豆|湯豆腐|かぶら|なます/};
+const sceneScore=r=>{const s=$('scene').value;if(!s)return 0;if(s==='kids'&&/豆板醤|コチュジャン|唐辛子|キムチ|わさび|辛子|カレーペースト|酒粕/.test(r.ingredients.join('')))return -30;return SCENES[s].test(r.name)?12:0};
+const isDrink=()=>['drink','wine','sake'].includes($('scene').value);
 const hasRice=m=>m.some(r=>r.ingredients.some(s=>s.startsWith('ご飯')));
-const needRice=m=>+$('type').value>1&&!hasRice(m);
+const needRice=m=>!isDrink()&&+$('type').value>1&&!hasRice(m);
 function makeDay(){menu=[];for(const role of plan[$('type').value]){const r=pick(role);if(r)menu.push(r)}return menu}
-function save(){try{localStorage.setItem('kondate-plan',JSON.stringify({ids:days.map(d=>d.map(r=>r.id)),n:$('n').value,type:$('type').value,ng:$('ng').value,al:allergens(),checked}));localStorage.setItem('kondate-hist',JSON.stringify(days.flat().map(r=>r.id).slice(0,20)))}catch(e){}}
+function save(){try{localStorage.setItem('kondate-plan',JSON.stringify({ids:days.map(d=>d.map(r=>r.id)),n:$('n').value,type:$('type').value,ng:$('ng').value,scene:$('scene').value,al:allergens(),checked}));localStorage.setItem('kondate-hist',JSON.stringify(days.flat().map(r=>r.id).slice(0,20)))}catch(e){}}
 function make(){days=[];checked=[];for(let i=0;i<+$('days').value;i++)days.push(makeDay());save();show()}
 function redo(d){const old=days[d];days[d]=[];const all=days.flat().concat(old);days[d]=all.slice(-old.length);const m=makeDay();days[d]=m;checked=[];save();show()}
 function swap(d,i){const old=days[d][i];let c=pool(old.role).filter(r=>!days.flat().includes(r));if(!c.length)c=pool(old.role).filter(r=>!days[d].includes(r));if(!c.length){alert_('この条件では、ほかに替えられる料理がありません。');return}days[d][i]=c[Math.floor(Math.random()*c.length)];checked=[];save();show()}
@@ -43,5 +52,5 @@ function show(){const o=$('out');if(!days.some(d=>d.length)){o.innerHTML='<p cla
 $('go').onclick=make;
 $('n').onchange=()=>{if(days.length){save();show()}};
 const reset=()=>{days=[];$('out').innerHTML='<p class="note">条件が変わりました。もう一度「献立を提案する」を押してください。</p>'};
-['type','ng'].forEach(i=>$(i).onchange=reset);document.querySelectorAll('input[type=checkbox][value]').forEach(e=>e.onchange=reset);
-try{const p=JSON.parse(localStorage.getItem('kondate-plan'));if(p){$('n').value=p.n;$('type').value=p.type;$('ng').value=p.ng;document.querySelectorAll('input[type=checkbox][value]').forEach(e=>e.checked=p.al.includes(e.value));days=p.ids.map(d=>d.map(id=>R.find(r=>r.id===id)).filter(Boolean));$('days').value=days.length;checked=p.checked;show()}}catch(e){}
+['type','ng','scene'].forEach(i=>$(i).onchange=reset);document.querySelectorAll('input[type=checkbox][value]').forEach(e=>e.onchange=reset);
+try{const p=JSON.parse(localStorage.getItem('kondate-plan'));if(p){$('n').value=p.n;$('type').value=p.type;$('ng').value=p.ng;$('scene').value=p.scene||'';document.querySelectorAll('input[type=checkbox][value]').forEach(e=>e.checked=p.al.includes(e.value));days=p.ids.map(d=>d.map(id=>R.find(r=>r.id===id)).filter(Boolean));$('days').value=days.length;checked=p.checked;show()}}catch(e){}
